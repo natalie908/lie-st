@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lie St</title>
+<meta name="claude:search" content="Osobní portfolio studentky informačních studií a knihovnictví na KISK FF MU. Úvodní stránka s fotkami, stránka o mně, reflexe jednotlivých předmětů rozdělené podle semestrů a kontakt. Bílý minimalistický web s velkým písmem Syne, černými kartami příspěvků a barevnými přechody, jako blog nebo studijní portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Questrial&family=Syne:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#000;--line:#e6e6e6;--act:#170df2;--g:clamp(16px,2.2vw,40px)}
+*{box-sizing:border-box;min-width:0}
+html,body{background:#fff;color:var(--ink)}
+body{margin:0;font:16px/1.5 Questrial,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0;font-weight:400}
+a{color:inherit}
+img{max-width:100%;display:block}
+.sy{font-family:Syne,Arial,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--act);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:24px var(--g) 0}
+.top img{width:72px;height:auto}
+.top nav{display:flex;gap:30px;flex-wrap:wrap}
+.top nav a{text-decoration:none;font-size:16px;line-height:30px}
+.top nav a:hover,.top nav a.on{color:var(--act)}
+</style>
+<header class="top">
+<a href="#domu" aria-label="Domů"><img src="img/logo.png" alt="Logo, kreslené oko"></a>
+<nav aria-label="Hlavní menu">
+<a href="#o-mne" data-nav="o-mne">O mně</a>
+<a href="#reflexe" data-nav="reflexe">Reflexe předmětů</a>
+<a href="#kontakt" data-nav="kontakt">Kontakt</a>
+</nav>
+</header>
+
+<main>
+
+<!-- ÚVOD -->
+<style>
+.big{font-family:Syne,Arial,sans-serif;font-size:clamp(52px,6.07vw,110px);line-height:1.4;letter-spacing:0}
+.pad{padding-inline:var(--g)}
+.hero{margin-top:clamp(20px,3vw,48px)}
+.banner{position:relative;margin:clamp(24px,3.4vw,62px) var(--g) 0;height:clamp(240px,26.3vw,476px);overflow:hidden;
+background:radial-gradient(circle at 79.97% 100%,rgb(128,121,255) 0%,17.5%,rgba(128,121,255,0) 35%),radial-gradient(circle at 92.51% 97.3%,rgb(128,121,255) 0%,17.5%,rgba(128,121,255,0) 35%),radial-gradient(circle at 37.2% 11.22%,#000 0%,17.5%,rgba(0,0,0,0) 35%),radial-gradient(circle at 98.11% 23.22%,#000 0%,20%,rgba(0,0,0,0) 40%),radial-gradient(circle at 30.87% 96.29%,rgba(128,121,255,.99) 0%,25%,rgba(128,121,255,0) 50%),radial-gradient(circle at 6.17% 12.62%,#000 0%,42%,rgba(0,0,0,0) 70%),radial-gradient(circle at 61.71% 37.57%,#000 0%,42%,rgba(0,0,0,0) 70%),radial-gradient(circle at 48.9% 49.52%,#fff 0%,100%,rgba(255,255,255,0) 100%)}
+.banner .kisk{position:absolute;right:0;top:-4px;color:#fff;line-height:1.2}
+.banner img{position:absolute;left:40.8%;bottom:0;width:24.75%;height:67.6%;object-fit:cover}
+.bio{padding:clamp(48px,4.9vw,90px) var(--g) 0;padding-left:calc(var(--g) + 13px);max-width:880px;font-family:Syne,Arial,sans-serif;font-size:clamp(21px,1.77vw,32px);line-height:1.4}
+.bio p+p{margin-top:1.45em;font-weight:700}
+.col{position:relative;width:min(1454px,calc(100% - 2*var(--g)));margin:clamp(48px,4.5vw,80px) auto 0;aspect-ratio:1454/1560}
+.col>*{position:absolute;object-fit:cover}
+.peach{background:radial-gradient(circle at 18% 35%,#f3b5a6 0%,rgba(243,181,166,0) 55%),radial-gradient(circle at 62% 45%,#f8d3b4 0%,rgba(248,211,180,0) 50%),linear-gradient(90deg,#f2c0b1,#f6d6c1 55%,#efe2d3)}
+</style>
+<section data-view="domu" aria-label="Úvod">
+<h1 class="big pad hero">Natálie Stříbná</h1>
+<div class="banner">
+<p class="big kisk">KISK</p>
+<img src="img/ostruznicka.jpg" alt="Černobílá fotka, sedím na stoličce před domem Ostružnická 25/27">
+</div>
+<div class="bio">
+<p>Here at KISK, trying to figure out if it stands for "<em>Knowledge Is Subjective, Kinda</em>".</p>
+<p>Creative soul exploring her mind through artificial intelligence in education. I choose to wander curiously and discover intriguing fields. Almost the same as in casual life.</p>
+</div>
+<div class="col" aria-label="Fotky">
+<div style="left:42.3%;top:50.06%;width:51.17%;height:49.87%;background:#050505"></div>
+<img src="img/projektor.jpg" alt="Dívám se do starého projektoru" style="left:48.07%;top:74.87%;width:23.66%;height:25.06%">
+<img src="img/okna-b.jpg" alt="Obloukovitá okna při západu slunce" style="left:0;top:15.77%;width:78.82%;height:55.51%">
+<img src="img/okna-c.jpg" alt="" style="left:.07%;top:40.51%;width:41.4%;height:30.77%">
+<div class="peach" style="left:0;top:6.86%;width:56.33%;height:35%"></div>
+<img src="img/smich.jpg" alt="Černobílá fotka, směju se s telefonem v ruce" style="left:0;top:0;width:56.33%;height:35%">
+<img src="img/fikovnik.jpg" alt="Větve fíkovníku proti modrému nebi" style="left:56.26%;top:0;width:42.98%;height:41.86%">
+<img src="img/workshop.jpg" alt="Workshop v kruhu na dřevěné podlaze, pohled shora" style="left:55.36%;top:43.85%;width:44.64%;height:25.83%">
+<img src="img/svetla.jpg" alt="Rozmazaná fialová světla" style="left:5.23%;top:72.88%;width:35.28%;height:27.12%">
+</div>
+</section>
+
+<!-- O MNĚ -->
+<style>
+.om-intro{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:0 var(--g)}
+.om-a{margin:clamp(16px,1.5vw,20px) 0 0 auto;width:min(941px,100%);padding-left:0}
+.om-a .lg,.om-b .lg{font-family:Syne,Arial,sans-serif;font-size:clamp(24px,2.2vw,40px);line-height:1.3}
+.sm{font-family:Syne,Arial,sans-serif;font-size:clamp(14px,.94vw,17px);line-height:1.3;font-style:italic;margin-top:24px}
+.om-a .sm button{text-decoration:underline;font-style:italic}
+.om-b{margin:clamp(40px,4vw,70px) 0 0 clamp(0px,20.6vw,374px);width:min(941px,100%)}
+.om-b .sm{margin:0 0 12px}
+.band{height:clamp(160px,14.2vw,258px);margin-top:clamp(60px,6.5vw,120px)}
+.rows{padding:0 var(--g);margin-top:clamp(24px,2vw,40px)}
+.rows h2.big{margin-bottom:clamp(20px,2vw,40px)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,571px);gap:24px;border-top:1px solid #8c8c8c;padding:clamp(28px,2.4vw,44px) 0 clamp(60px,6vw,110px)}
+.row h3{font-family:Syne,Arial,sans-serif;font-size:clamp(28px,2.43vw,44px);line-height:1.3}
+.row div{font-size:18px;line-height:1.5}
+.row div p+p{margin-top:0}
+.les{width:min(710px,calc(100% - 2*var(--g)));margin:clamp(40px,5vw,90px) auto 0;aspect-ratio:710/532;object-fit:cover}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}.om-b{margin-left:0}}
+</style>
+<section data-view="o-mne" aria-label="O mně" hidden>
+<h1 class="big pad hero">kdo jsem?</h1>
+<div class="om-intro">
+<div class="om-a">
+<p class="lg">Primárně jsem studentka navazujícího programu KISKu, absolventka bakalářského oboru Andragogika a sociologie na UPOLu a součást týmu AI dětem.</p>
+<p class="sm">To jsou role, o kterých mluvím formálně nebo při běžných konverzacích a small talku (a o kterých se ještě rozpovídám <button type="button" id="niz">níž</button>).</p>
+</div>
+<div class="om-b">
+<p class="sm">Co ale už povídám míň, je:</p>
+<p class="lg">Že už 6 let aktivně praktikuju jógu a pořád mě to baví, od svých 10 let píšu nedefinovanou literární tvorbu a obsesivně miluju 98% jídla na světě.</p>
+</div>
+</div>
+<div class="band" style="background:radial-gradient(circle at 3.68% 6.94%,rgb(77,96,1) 0%,11.55%,rgba(77,96,1,0) 35%),radial-gradient(circle at 92.97% 9.55%,rgb(250,170,99) 0%,17.5%,rgba(250,170,99,0) 35%),radial-gradient(circle at 95.21% 90.48%,rgb(201,198,255) 0%,34.1%,rgba(201,198,255,0) 55%),radial-gradient(circle at 4.31% 93.35%,rgb(151,180,157) 0%,29.9%,rgba(151,180,157,0) 65%),radial-gradient(circle at 46.56% 11.5%,rgba(214,222,72,.99) 0%,25%,rgba(214,222,72,0) 50%),radial-gradient(circle at 51.12% 89.99%,rgb(147,195,255) 0%,42%,rgba(147,195,255,0) 70%),radial-gradient(circle at 48.9% 49.52%,#fff 0%,100%,rgba(255,255,255,0) 100%)"></div>
+<div class="rows" id="konkretneji">
+<h2 class="big">konkrétněji</h2>
+<div class="row"><h3>KISK</h3><div><p>KISK mě lákal nejen svými zaměřením na inovace, technologie a digitální svět, ale musím přiznat, že i Brnem (aktuálně mám dvojnásobek materiálu pro své brněnské vtípky).</p><p>po humanitním základu na bakaláři jsem se chtěla vyprofilovat v oboru, který bude mít blíž AI dětem a KISK se zdál a zdá být ideální volbou. zatím totiž vnímám, že nabízí širokou škálu možností v kombinaci s přátelským a inspirativním prostředím a přístupem. a tak doufám, že to tak budu vnímat nadále. mým aktuálním cílem je si vybrat profilaci, protože bych se ráda zaměřila na něco konkrétního.</p></div></div>
+<div class="row"><h3>UPOL</h3><div><p>k oboru Andragogika/sociologie mě jako velkého extroverta táhl zájem o lidi, psychologii a částečně filozofický přesah. ten jsem využila ve své závěrečné práci, kde jsem se chtěla věnovat také něčemu osobnímu, co mě baví a o čem se tolik nepíše, proto jsem zkoumala, jestli a jak mění jóga její lektorky.</p></div></div>
+<div class="row"><h3>AI dětem</h3><div><p>k téhle skvělé práci mě přivedla akce Týden pro digitální Česko, díky které jsem měla možnost jako studentka pracující v kavárně nahlédnout do neziskovky, která má pro mě velký přesah. aktuálně se zde starám o AI akademii, kterou pořádáme nejen pro pedagogy a dále o Kurikulum, které aktuálně překládáme do angličtiny a slovenštiny.</p></div></div>
+<div class="row"><h3>tvorba</h3><div><p>když mi bylo 11, byla jsem jednou z těch, která objevila wattpad.</p><p>a tak jsem psala básničky, povídky, ve 14 napsala svůj klenot a jak</p><p>s oblibou říkám, od té doby mám spisovateský blok. přesto je psaní i teď má velká vášeň, a tak se raduji, pokud se mi povede napsat třeba jen cynický recept na koláč.</p></div></div>
+<div class="row"><h3>pohyb</h3><div><p>bez něj bych už nebyla, i když jsem bez něj byla dlouho.</p><p>než jsem mu totiž přišla na chuť, uběhlo dlouhých 18 let. první jsem propadla hatha józe a k té se vracím pořád. naučila mě vnímat tělo a starat se o něj, takže se teď v mém životě nepravidelně objevuje běh, akrobatické kruhy, plavání, thajský box, ashtanga jóga, hiking a další sporty, které ale zásadně nezahrnují míče.</p></div></div>
+</div>
+<img class="les" src="img/les.jpg" alt="Procházím se lesní cestou mezi vysokými borovicemi">
+</section>
+
+<!-- KONTAKT -->
+<style>
+.kon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:clamp(40px,5.5vw,100px) var(--g) 0;font-family:Syne,Arial,sans-serif}
+.kon>div:nth-child(3){justify-self:end;padding-right:clamp(0px,1.5vw,30px)}
+.kon p:first-child{font-size:clamp(18px,1.38vw,25px);line-height:1.4}
+.kon p+p{font-size:clamp(20px,1.71vw,31px);line-height:1.4;margin-top:20px;overflow-wrap:anywhere}
+@media(max-width:760px){.kon{grid-template-columns:minmax(0,1fr)}.kon>div:nth-child(3){justify-self:start}}
+</style>
+<section data-view="kontakt" aria-label="Kontakt" hidden>
+<h1 class="big pad hero">kontakt</h1>
+<div class="kon">
+<div><p>LinkedIn</p><p><a href="https://www.linkedin.com/in/nat%C3%A1lie-st%C5%99%C3%ADbn%C3%A1-335334296/">Natálie Stříbná</a></p></div>
+<div><p>Gmail:</p><p>stribnatalie@gmail.com</p></div>
+<div><p>Mail MUNI:</p><p><a href="mailto:584594@mail.muni.cz">584594@mail.muni.cz</a></p></div>
+</div>
+<div class="band" style="height:clamp(260px,37.7vw,684px);margin-top:clamp(60px,6vw,110px);background:radial-gradient(circle at 3.68% 6.94%,rgb(0,174,212) 0%,11.55%,rgba(0,174,212,0) 35%),radial-gradient(circle at 92.97% 9.55%,rgb(250,170,99) 0%,17.5%,rgba(250,170,99,0) 35%),radial-gradient(circle at 95.21% 90.48%,rgb(201,198,255) 0%,34.1%,rgba(201,198,255,0) 55%),radial-gradient(circle at 4.31% 93.35%,rgb(151,180,157) 0%,29.9%,rgba(151,180,157,0) 65%),radial-gradient(circle at 46.56% 11.5%,rgba(249,196,255,.99) 0%,25%,rgba(249,196,255,0) 50%),radial-gradient(circle at 51.12% 89.99%,rgb(147,195,255) 0%,42%,rgba(147,195,255,0) 70%),radial-gradient(circle at 48.9% 49.52%,#fff 0%,100%,rgba(255,255,255,0) 100%)"></div>
+</section>
+
+<!-- BLOG -->
+<style>
+.blog{width:min(940px,calc(100% - 2*var(--g)));margin:clamp(40px,5vw,72px) auto 0}
+.cats{display:flex;flex-wrap:wrap;gap:8px 36px;font-size:14px}
+.cats a{text-decoration:none}
+.cats a:hover,.cats a.on{color:#7d76f5}
+.blog h1{font-family:Syne,Arial,sans-serif;font-size:clamp(28px,2vw,36px);line-height:1.3;margin:56px 0 0 30px}
+.desc{margin:16px 0 0 30px;max-width:720px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:32px;margin:44px 10px 0}
+.card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:20px;aspect-ratio:285/213;min-height:180px;padding:26px 26px 30px;background:#000;color:#fff;text-decoration:none;overflow:hidden}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
+.card span{position:relative}
+.card .d{font-size:12px}
+.card .t{font-family:Syne,Arial,sans-serif;font-size:clamp(22px,1.45vw,26px);line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.list{display:flex;flex-direction:column;gap:32px;margin-top:44px}
+.item{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--line);text-decoration:none;min-height:300px}
+.item.im{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.item img{width:100%;height:100%;object-fit:cover;min-height:240px}
+.item div{padding:32px 30px}
+.item .d{font-size:12px}
+.item h2{font-family:Syne,Arial,sans-serif;font-size:clamp(22px,1.45vw,26px);line-height:1.3;margin:22px 0 12px}
+.ex{font-size:14px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:640px){.item.im{grid-template-columns:minmax(0,1fr)}}
+.post{border:1px solid var(--line);margin-top:44px;padding:clamp(28px,5.3vw,100px);padding-top:clamp(28px,3.5vw,64px)}
+.post .meta{font-size:14px;display:flex;gap:16px;flex-wrap:wrap}
+.post h1{margin:16px 0 0;font-size:clamp(28px,2.2vw,40px)}
+.body{margin-top:28px;font-size:18px;line-height:1.6;max-width:740px}
+.body p+p,.body p+figure,.body figure+figure,.body figure+p{margin-top:22px}
+.body figure{margin:0}
+.body img{width:100%;height:auto}
+.body .ln{text-decoration:underline}
+.share{display:flex;gap:22px;align-items:center;border-top:1px solid #d9d9d9;margin-top:40px;padding-top:20px;max-width:740px}
+.share a,.share button{display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center}
+.share svg{width:17px;height:17px}
+.share small{font-size:13px}
+.rec{margin-top:clamp(40px,4vw,60px)}
+.rec header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.rec h2{font-size:18px}
+.rec header a{font-size:14px;text-decoration:none}
+.rec .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:24px;margin-top:24px}
+.rec .g a{border:1px solid var(--line);padding:24px;text-decoration:none;min-height:200px}
+.rec .g h3{font-family:Syne,Arial,sans-serif;font-size:18px;line-height:1.35}
+.rec .g p{margin-top:14px;font-size:15px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+</style>
+<section data-view="blog" aria-label="Reflexe předmětů" hidden>
+<div class="blog">
+<nav class="cats" aria-label="Kategorie">
+<a href="#reflexe" data-cat="reflexe">počteme si o škole?</a>
+<a href="#semestr-1" data-cat="semestr-1">semestr č. o co tady jde?</a>
+<a href="#semestr-2" data-cat="semestr-2">semestr č. iluzorní orientace</a>
+</nav>
+<div id="blogout"></div>
+</div>
+</section>
+
+</main>
+
+<!-- PATIČKA -->
+<style>
+.foot{margin:clamp(60px,6vw,110px) var(--g) 0;border-top:1px solid #8c8c8c;padding-top:34px}
+.foot .l{display:flex;flex-direction:column;gap:18px;font-size:14px;padding-left:8px}
+.foot .u{display:flex;justify-content:flex-end;margin-top:30px;padding-right:clamp(0px,10vw,180px)}
+.foot .u button{width:47px;height:47px;border:1px solid #000;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.foot .c{border-top:1px solid #8c8c8c;margin-top:24px;padding:16px 0 28px;text-align:center;font-size:14px}
+</style>
+<footer class="foot">
+<div class="l"><a href="#o-mne">O mně</a><a href="#reflexe">Reflexe předmětů</a><a href="#kontakt">Kontakt</a></div>
+<div class="u"><button type="button" id="up" aria-label="Nahoru"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#000" stroke-width="1.6" aria-hidden="true"><path d="M3 12 L9 6 L15 12"/></svg></button></div>
+<p class="c">© 2035 by DOLD.</p>
+</footer>
+
+<script>
+{
+const P=[
+{s:'mkm11',t:'MKM11 | metody kritického myšlení',d:'30. 6.',c:2,b:['Tento předmět jsem si zvolila původně proto, že jsem chtěla zjistit, jak jsem s kritickým myšlením. Upřímně nemám pocit, že by se tento cíl naplnil, protože kurz obsahoval spíše jiné techniky a také spoustu obecností, které jsem nečekala. Přesto bych ho ale označila za přínosný, protože jsem si rozšířila obzory ještě jinam, než jsem zvyklá.']},
+{s:'kpi33',t:'KPI33 | kurz rozvoje digitálních kompetencí',d:'30. 6.',c:2,b:['Musím říct, že mi moc vyhovovalo zpracování kurzu. Zaprvé jeho stránky jsou naprosto úžasné (a já mám moc ráda, když jsou interaktivní osnovy - jakékoliv - v pěkném designu), zadruhé bylo osvěžující se na X hodin zabrat k tématům přesně tak, jak potřebuju. Mé obecné téma tento semestr je svoboda a tento kurz tomu také trochu přispěl, protože mi pomohl si uvědomit, že pro mě neplatí deadliny, ale nejvýkonnější jsem právě, když jsem pánem svého času sama a nic mě nebrzdí. Bohužel mě tady ale brzdily zpětné vazby :D což samozřejmě chápu, že je těžké nastavit jinak, aby byly stále objektivní.','Přiznám se, že mě zezačátku poměrně otravovaly, protože jsem nevěděla, co do nich psát. Pak mi ale došlo, že to je přesně ten problém a ta kompetence, která mi chybí - dávat obsahově správnou zpětnou vazbu. Tohle zjištění mě namotivovalo se na ně zaměřit víc.','Kurz jsem si mimojiné zvolila proto, protože zapadá do mé pracovní zkušenosti, kde v rámci Kurikula AI zohledňujeme digitální kompetence, o kterých jsem předtím skoro nic nevěděla. Přijde mi to ve výsledku jako skvělý koncept a moc chválím i samotné uchopení kurzu co se týče videí, odkazů na zajímavé aplikace nebo studie. Celkově to byl opravdu velmi přínosný předmět.',{a:'Wanna read some studies?',h:'https://wanna-read-some-studies.lovable.app/'},'Jo a tady odkaz na appku, kterou jsem tvořila v rámci závěrečného úkolu. Má spoustu chyb a je extrémně nedotažená, ale zkrátka jsem měla málo kreditů a je to prototyp. Jsem na ní ale poměrně pyšná :)']},
+{s:'iskm38',t:'ISKM38 | média v informačním věku',d:'30. 6.',c:2,b:['Upřímně jsem měla v rámci předmětu trochu větší očekávání, ale možná je to tím, že mi chybí politický kontext, který mi někdy přijde vlastně druhořadý. Často jsme řešili AI a algoritmy, což mi příšlo zajímavé, nicméně pro mě méně přínosné, protože se jim věnuji pracovně i ve volném čase.','Věřím ale, že pokud bych byla více zainteresovaná do politiky, předmět je pro mě mnohem přínosnější, zkrátka mi asi tolik nesedl. Vyučující je ale velmi zajímavý člověk s velkým vhledem a přesahem, to moc chválím. :)']},
+{s:'iskm111',t:'ISKM111 | cyberimpact roadshow',d:'30. 6.',c:2,cov:'img/roadshow-1.jpg',b:['Jelikož je tato zkušenost naprosto nepřenositelná, z principu o ní odmítám psát. Přidávám hrst fotek na kterých jsem moc spokojená a nesu v sobě spoustu emocí, které naštěstí zůstávají. <3',{i:'img/roadshow-1.jpg',al:'Skupinová fotka před zdí s nápisem KNIHOVNA!!!'},{i:'img/roadshow-2.jpg',al:'Skupinka lidí na chodníku, fotka z analogu'},{i:'img/roadshow-3.jpg',al:'Mávám na ulici před budovou, fotka z analogu'},{i:'img/roadshow-4.jpg',al:'Přednáška v učebně, u pultu stojí přednášející'},{i:'img/roadshow-5.jpg',al:'Pět piv s potiskem na pěně'}]},
+{s:'iskm10',t:'ISKM10 | informační chování',d:'30. 6.',c:2,b:['Abych byla upřímná, měla jsem z tohoto předmětu trochu strach, protože jsem věděla, že je potřeba splnit spoustu průběžných věcí, stejně jako do ostatních předmětů, ale tady mi na tom zároveň záleží velmi, protože se pouštím do poměrně neznámých vod (jak nemám toho bakaláře). A nebudu lhát, taky jsem slyšela různá varování. Nakonec mě mile překvapilo, kolik jsem si toho odnesla a co se týče psaní a uchopení vědeckých konceptů a studií, považuju tento předmět za asi nejvíc přínosný v rámci celého školství. Snad tohle nebude číst nikdo ze spolužáků a nedostanu nějaký celoKISKový ban, ale za mě to bylo tím, že jsme museli opravdu ty věci psát a nějak se v nich vyznat. Přijdu si teď o to víc sebevědoměji v rámci čtení a analýze různých článků, přestože to pro mě byl (a stále ale trochu je) strašák.']},
+{s:'iskm06',t:'ISKM06 | učící se společnost',d:'30. 6.',c:2,b:['Jeden z nejlepších předmětů ever! Fakt.','Pro mou neposednou hlavu je prostě boží, když můžu být kreativní, nemám moc nastavené hranice a s různými koncepty můžu dělat různé věci. To je právě ten moment, kdy dostanu flow a ty věci se mi chtějí dělat, protože vychází ze mně a ne z povinnosti. Takže jsem nakombinovala různé metody, jak uchopit témata a moc mě bavilo, že právě témata jsem si mohla zvolit víceméně tak, jak jsem zkrátka chtěla já. V rámci jednoho úkolu jsem vytvořila sarkastickou aplikaci kritizující LinkedIn (která už je bohužel stáhlá, protože mě stála asi 2 haléře a to nehodlám podporovat), nevím, jak to bylo nebo nebylo eticky uchopeno, nicméně jsem opravdu nadšená z toho, jak je možné být v univerzitním prostředí transparentní a považuju to za (SPRÁVNÉ) privilegium.','Ráda bych taky vypíchla konferenci, ta byla parádní, mám moc ráda takové koncepty a jsem ráda na KISKu a taky ty lidi ráda poslouchám, zároveň mě bavily i diskuze v hodinách. Jedna velká pochvala celému kurzu.']},
+{s:'iskb71',t:'ISKB71 | základy marketingu',d:'30. 6.',c:2,b:['xx']},
+{s:'iskb69',t:'ISKB69 | příroda a kultura',d:'30. 6.',c:0,b:['Tento předmět mě na začátku velmi zaujal, ale ve výsledku moc nesedl. Upřímně jsem čekala, že budeme víc diskutovat, už jen proto, že nestudujeme přesně tuto disciplínu a tak mi to přijde jako ideální střet různých pohledů a názorů. Formát byl spíše výkladový a někdy poměrně subjektivní, což mi nakonec trochu vadilo, protože jsem zkrátka ne se vším úplně souhlasila. Tady by byla podle mě příhodná ta diskuzní část. Mrzí mě to, protože si myslím, že je předmět přesně tématicky zaměřen na věci, které mě velmi baví.']},
+{s:'desb43',t:'DESB43 | design management & leadership masterclass',d:'30. 6.',c:0,b:['V rámci svého charakteru nemůžu být jiná než upřímná, přestože to bude trochu bolet. O tomto předmětu transparentně mluvím jako o předmětu "jak vydělat hodně peněz od lidí, kteří mají hodně peněz". Možná to tak ale není a zkrátka nemám finanční odhad na lidi. Taky je nutné podotknout, že mě tato myšlenka napadla zezačátku přednášek a pak už jsem měla jednoduše bias.','Myslím, že celý můj problém s tímto kurzem je ten, že je pro mě nicneříkající. Předpokládám, že je to proto, že byl předmět určený jinému oboru, kde jsou spíš lidi z praxe a těm takové informace něco řeknou. Na mě to ale bylo velmi specifické, abstraktní a tak jsem měla spoustu času přemýšlet nad jinými vjemy a pocity, které u přednášejících vnímám a zkrátka to na mě působilo poměrně marketingově a bohužel jsem si z toho nic moc neodnesla.','Bylo by mi takového názoru líto, protože bych mohla někomu brzdit místo, ale ty přednášky se sdíleli na LinkedInu, jak jsem si nemohla nevšimnout, takže to s kapacitou naštěstí není úplně úplně tragické. Ale jak říkám, tento můj pohled může být velmi ovlivněný tím, že se nepohybuju v této sféře a praxi.']},
+{s:'iskm88',t:'ISKM88 | leadership, aneb vedení lidí v knihovně',d:'16. 1.',c:1,b:['Naprosto úžasný kurz, na který jsem dostala doporučení od mých spolužáků a díky za to! Svým formátem (dvoudenní blok) splnil takovou tu třešničku, kterou ve studiu hledám jako zpestření, protože jestli něco nemám ráda, je to monotónnost. Obecně mám ráda, pokud je možnost se hloubkově věnovat nějakému téma a já osobně z toho mám mnohem větší zážitek, tudíž to považuji za efektivní.','Mínusem byla organizační stránka učeben, které jsme druhý den měnili. Už to, jak je kurz koncipován si podle mě zaslouží víc friendly místnost, ale chápu, že to není vždy k dispozici.','Odnesla jsem si rozhodně znalost a inspiraci některých softskills, které využívám nyní.']},
+{s:'iskm18',t:'ISKM18 | praxe a stáže',d:'16. 1.',c:1,b:['Vzhledem k tomu, že se má praxe uskutečnila v organizaci, kde už pracuji delší dobu, musím přeskočit běžné problémy s orientací co se týče kultury firmy a podobně. Co bylo nové byla koordinace projektu, na které jsem pracovala, konkrétně překlady Kurikula pro učitele pro anglicky mluvící země. Mám pocit, že mi to prohloubilo znalost angličtiny, protože jsem musela bádat v jazyce úplně jinak, než pro mě bylo doteď běžné. Zároveň dlouhodobost projektu mi dala taky trochu inspirace ke zlepšení mého časového managementu.','Co se týče předmětu jako takového, administrativa nebyla tak hrozná, jak jsem čekala (co se týče dokumentů) a garant mi byl extrémně nápomocen. Takže paráda.']},
+{s:'iskm09',t:'ISKM09 | academic libraries',d:'16. 1.',c:1,b:['Mám radost, že jsem měla předmět v angličtině, protože ji mám velmi ráda. Naučila jsem se vnímat další rámec tohoto oboru, což mě velmi těší, a to v rámci knihoven, které jsou tady možná (asi jen tento semestr) trochu upozaděné.','Bohužel jsou věci, které by zlepšit šly a je jich z mého pohledu více. Hlavní problematiku vidím v rutiním popisu organizací. Mám pocit, že by se dalo zaměřit na každé univerzitě na nějaké specifikum, které ji doprovází, což by mimojiné dodalo hlubší vhled do problematiky.','Na druhou stranu vnímám jako zajímavý formát mít na každé hodině jiného speakera, a to mi přišlo super. Z kurzu si odnáším větší zájmy o aktivity knihoven.']},
+{s:'iskm04',t:'ISKM04 | seminář k diplomové práci 1',d:'16. 1.',c:1,b:['Ohledně tohoto předmětu cítím jistou ambivalenci. Na jednu stranu jsem ráda, že mám k dispozici souhrn velkého množství tipů na psaní diplomky, na druhou stranu jsem ráda, že byl seminář nepovinný, protože některé informace je podle mě zbytečné opakovat studentům magisterského studia, kteří mají logicky už jednu práci za sebou.','Na druhou stranu rozumím tomu, že je třeba sjednotit proces psaní u studentů, kterých alma mater není MUNI (jako třeba mě). Rozhodně musím vyzdvihnout, že informace byly předány poměrně zajímavým a hlavně lidským přístupem, tudíž spíš hodnotím kladně.','Odnesla jsem si rozhodně spoustu tipů, jak píšu výše.']},
+{s:'iskm03',t:'ISKM03 | literatura a knihovní procesy',d:'16. 1.',c:1,b:['Předmět byl pro mě poměrně zajímavý, vnesl zase do studia trochu jiný pohled, alespoň pro mě.','V příštím kurzu bych se spíše zaměřila na možná více viditelnou organizaci - chápu, že kurz měl nějaký řád, ale tím, jak se měnili vyučující, mě trochu mátl koncept kurzu. Asi bych ocenila to nějak více komunikovat (komunikováno bylo, nemůžu to vytknout, jen bych možná zase potřebovala nějakou úvodní vizualizaci nebo něco podobného - ale to může být čistě můj problém :)).','Odnáším si poměrně praktický pohled na knižní edice a obecně vhled do této profese, díky paní doktorce Štičkové. Nebudu lhát, na první pohled jsem myslela, že to bude extrémně nudné. Na konci kurzu ale můžu říct, že přestože se tomu pravděpodobně nebudu v budoucnu věnovat, byly pro mě velmi přínosné úkoly z edice, protože je to poměrně přenositelná zkušenost co se týče administrativy ve státní sféře.']},
+{s:'iskm02',t:'ISKM02 | DISRI',d:'16. 1.',c:1,b:['Musím se přiznat, že ačkoliv byl předmět velmi zajímavý skrz celý semestr a pan doktor je opravdu lidský, byla jsem jako skoro ve všech ostatních předmětech dlouho ztracená. Témata byla zajímavá a oceňuju, že byla velmi praktická a dobře podaná, takže mi přišlo skvělé, že se dobře pamatují.','Co mi přišlo velmi užitečné, bylo střídaní přednášejících, mám pocit, že to hodiny v každém předmětu vždy zpestří, pokud se jedná o zajímavé lidi. Což tady byli.','Přijde mi, že pokud si něco odnáším, je to asi praktičtější vhled do designu, a to si myslím, že je i cílem.']},
+{s:'iskm01',t:'ISKM01 | informační vědy',d:'29. 11. 2025',c:1,up:'Aktualizováno: 16. 1.',b:['Řekla bych, že jsem se začala alespoň minimálně orientovat v tomhle oboru. Předtím to ro mě byla naprostá černá díra, o které mám sice nějaké očekávání, ale vlastně si nemůžu být jistá, co mě v ní čeká, ani jaká je. Takhle nějak pro mě zezačátku KISK vypadal (a nebudu kecat, pořád celkem vypadá). Ale mám po tomhle předmětu mám pocit malinko lepší orientace, což mě dost uklidňuje.','Naprosto boží zkušenost byla skupinová práce a vše, co se s ní pojilo. Myslím, že forma, kterou měl být kurz splněn (skupinová práce, učení se navzájem, zpětné vazby a soubor otázek) docela perfektně zajistila mé nynější znalosti a orientaci. Ve výsledku bylo tohle si nejefektivnější učení, které jsem kdy zažila a ráda bych ho uvítala i ve více kurzech (a nejen na KISKu!)','Co by se dalo zlepšit? Měla jsem (a možná je to právě tím, že je tohle můj první semestr) ve své hlavě pocit docela velkého chaosu. Možná, že kdyby znala na začátku nějaký rámec, klidně i grafický, který by mi témata trochu víc uspořádal a tak nějak mi pro ně připravil dopředu šuplíčky, bylo by to fajn.','Za přínosný považuju rozhodně akademický nástin pro mě velice důležitých a atraktivních témat, o která se zajímám a teď se o nich můžu učit tak nějak… víc na úrovni.']}
+];
+const C={
+'reflexe':{n:'počteme si o škole?'},
+'semestr-1':{n:'semestr č. o co tady jde?',c:1,x:'Aneb první semestr. Název ale vystihuje mé pocity od začátku do konce.'},
+'semestr-2':{n:'semestr č. iluzorní orientace',c:2,x:'Možná, že by druhý semestr mohl napovědět víc, co to teda studujeme. Jo, přišlo mi to tak. A naprosto nenaivně předpokládám, že tahle iluze ve druháku uvadne.'}
+};
+const TITLES={domu:'Lie St','o-mne':'O mně | Lie St',kontakt:'Kontakt | Lie St'};
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const first=p=>p.b.find(x=>typeof x==='string')||'';
+const out=document.getElementById('blogout');
+const views=[...document.querySelectorAll('[data-view]')];
+
+const grid=()=>'<h1>'+e(C.reflexe.n)+'</h1><div class="grid">'+P.map(p=>'<a class="card" href="#'+p.s+'">'+(p.cov?'<img src="'+p.cov+'" alt="">':'')+'<span class="d">'+e(p.d)+'</span><span class="t">'+e(p.t)+'</span></a>').join('')+'</div>';
+
+const list=k=>'<h1>'+e(C[k].n)+'</h1><p class="desc">'+e(C[k].x)+'</p><div class="list">'+P.filter(p=>p.c===C[k].c).map(p=>'<a class="item'+(p.cov?' im':'')+'" href="#'+p.s+'">'+(p.cov?'<img src="'+p.cov+'" alt="">':'')+'<div><span class="d">'+e(p.d)+'</span><h2>'+e(p.t)+'</h2><p class="ex">'+e(first(p))+'</p></div></a>').join('')+'</div>';
+
+const icon={fb:'<path d="M10 17V10h2.3l.4-2.7H10V5.6c0-.8.2-1.3 1.3-1.3h1.4V1.9A19 19 0 0 0 10.6 1.8C8.6 1.8 7.3 3 7.3 5.2v2.1H5V10h2.3v7z" fill="#000"/>',x:'<path d="M2 2l5.6 7.4L2.2 16h1.3l4.7-5.6L12.4 16H16l-5.9-7.8L15.2 2H14l-4.5 5.2L5.6 2z" fill="#000"/>',in:'<path d="M2.5 6.5h2.8V16H2.5zM3.9 2a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2zM7.2 6.5h2.7v1.3c.4-.7 1.3-1.5 2.8-1.5 3 0 3.5 1.9 3.5 4.4V16h-2.8v-4.7c0-1.1 0-2.6-1.6-2.6s-1.8 1.2-1.8 2.5V16H7.2z" fill="#000"/>',ln:'<path d="M7.5 10.5a3 3 0 0 0 4.2 0l2.6-2.6a3 3 0 0 0-4.2-4.2l-1 1M10.5 7.5a3 3 0 0 0-4.2 0L3.7 10.1a3 3 0 0 0 4.2 4.2l1-1" fill="none" stroke="#000" stroke-width="1.4"/>'};
+const svg=k=>'<svg viewBox="0 0 18 18" aria-hidden="true">'+icon[k]+'</svg>';
+
+const post=p=>{
+const body=p.b.map(x=>typeof x==='string'?'<p>'+e(x)+'</p>':x.a?'<p><a class="ln" href="'+e(x.h)+'">'+e(x.a)+'</a></p>':'<figure><img src="'+e(x.i)+'" alt="'+e(x.al)+'" loading="lazy"></figure>').join('');
+const rec=P.filter(q=>q.s!==p.s).slice(0,3).map(q=>'<a href="#'+q.s+'"><h3>'+e(q.t)+'</h3><p>'+e(first(q))+'</p></a>').join('');
+return '<article class="post"><p class="meta"><span>Minut čtení: 1</span>'+(p.up?'<span>'+e(p.up)+'</span>':'')+'</p><h1>'+e(p.t)+'</h1><div class="body">'+body+'</div><div class="share"><a href="https://www.facebook.com/" aria-label="Facebook">'+svg('fb')+'</a><a href="https://x.com/" aria-label="X">'+svg('x')+'</a><a href="https://www.linkedin.com/" aria-label="LinkedIn">'+svg('in')+'</a><button type="button" class="cp" aria-label="Zkopírovat odkaz">'+svg('ln')+'</button><small class="cpm" hidden>Odkaz zkopírován</small></div></article><section class="rec"><header><h2>Nejnovější příspěvky</h2><a href="#reflexe">Zobrazit vše</a></header><div class="g">'+rec+'</div></section>';
+};
+
+const show=()=>{
+let h=location.hash.slice(1)||'domu';
+const p=P.find(x=>x.s===h);
+let v=p||C[h]?'blog':(TITLES[h]?h:'domu');
+if(!p&&!C[h]&&!TITLES[h])h='domu';
+views.forEach(s=>s.hidden=s.dataset.view!==v);
+const navKey=v==='blog'?'reflexe':h;
+document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===navKey));
+if(v==='blog'){
+out.innerHTML=p?post(p):h==='reflexe'?grid():list(h);
+document.querySelectorAll('[data-cat]').forEach(a=>a.classList.toggle('on',a.dataset.cat===h));
+document.title=(p?p.t:C[h].n==='počteme si o škole?'?'Reflexe předmětů':C[h].n)+' | Lie St';
+}else document.title=TITLES[h];
+scrollTo(0,0);
+};
+addEventListener('hashchange',show);
+show();
+
+document.getElementById('up').addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+document.getElementById('niz').addEventListener('click',()=>document.getElementById('konkretneji').scrollIntoView({behavior:'smooth'}));
+out.addEventListener('click',async ev=>{
+const b=ev.target.closest('.cp');if(!b)return;
+try{await navigator.clipboard.writeText(location.href);const m=out.querySelector('.cpm');m.hidden=false;setTimeout(()=>m.hidden=true,1800)}catch(err){}
+});
+addEventListener('claude:export',ev=>ev.detail.setRows('#blogout',P.map(p=>({'Předmět':p.t,'Datum':p.d,'Text':p.b.filter(x=>typeof x==='string').join(' ')}))));
+}
+</script>
+</body>
+</html>
