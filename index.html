@@ -260,7 +260,7 @@ html.gal,body.gal{background:#000;overflow:hidden}
 <canvas aria-hidden="true"></canvas>
 <div class="gx-svet" id="gxSvet"></div>
 <div class="gx-sklo" aria-hidden="true"></div>
-<p class="gx-tip">scrolluj a plyň</p>
+<p class="gx-tip">scroll</p>
 </div>
 </section>
 
@@ -486,10 +486,9 @@ const G=[
 ];
 const NAZEV="The Cosmis Galery of Trivial Fascinations";
 const gx=document.getElementById('gx'),svet=document.getElementById('gxSvet'),nebe=gx.querySelector('canvas'),ctx=nebe.getContext('2d'),sklo=gx.querySelector('.gx-sklo'),tip=gx.querySelector('.gx-tip');
-const klid=matchMedia('(prefers-reduced-motion: reduce)'),dotyk=matchMedia('(hover: none)');
+const klid=matchMedia('(prefers-reduced-motion: reduce)');
 const GAP=1800,uhly=new Map(),stanice=new Map();
 let gOn=false,raf=0,S=-.9,T=0,last=0,hvezdy=[],mysX=.5,mysY=.5,smX=.5,smY=.5,ga=0,drag=null,gest=0,gestKrok=false,gestAcc=0,ptyp='mouse';
-if(dotyk.matches)tip.textContent='táhni a plyň';
 const delka=()=>G.length+1;
 const polozka=k=>{const i=((k%delka())+delka())%delka();return i===0?null:G[i-1]};
 const postav=k=>{
@@ -510,14 +509,14 @@ svet.appendChild(el);
 return el;
 };
 const velikost=()=>{const d=Math.min(2,devicePixelRatio||1);nebe.width=Math.round(nebe.clientWidth*d);nebe.height=Math.round(nebe.clientHeight*d);ctx.setTransform(d,0,0,d,0,0)};
-const nova=s=>{s.x=Math.random()*2-1;s.y=Math.random()*2-1};
+const nova=s=>{const ax=2.3*Math.max(1,innerWidth/innerHeight),ay=2.3*Math.max(1,innerHeight/innerWidth);s.x=(Math.random()*2-1)*ax;s.y=(Math.random()*2-1)*ay};
 const kresliNebe=(dt,v)=>{
 const W=nebe.clientWidth,H=nebe.clientHeight,cx=W/2,cy=H/2,f=Math.min(W,H)*.5,r0=Math.min(W,H)*.055;
 ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
 const g=ctx.createRadialGradient(cx,cy,r0*.8,cx,cy,r0*3.4);
 g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.2,'rgba(150,130,255,.12)');g.addColorStop(.32,'rgba(120,210,255,.07)');g.addColorStop(1,'rgba(0,0,0,0)');
 ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,r0*3.4,0,7);ctx.fill();
-const sw=klid.matches?0:.05*dt,rych=Math.abs(v)>.2;
+const sw=klid.matches?0:.04*dt,rych=Math.abs(v)>.4,tt=performance.now()/1000;
 for(const s of hvezdy){
 const pz=s.z;
 s.z-=v*dt;
@@ -526,9 +525,12 @@ if(s.z<=.03){s.z=1;nova(s);continue}
 if(s.z>1){s.z=.05;nova(s);continue}
 const k=f/(s.z*2),sx=cx+s.x*k,sy=cy+s.y*k;
 if(sx<-20||sx>W+20||sy<-20||sy>H+20){if(v>=0){s.z=1;nova(s)}continue}
-const al=.15+(1-s.z)*.85,r=.3+(1-s.z)*1.6;
-if(rych){const k0=f/(pz*2);ctx.strokeStyle='rgba(235,240,255,'+al.toFixed(2)+')';ctx.lineWidth=r;ctx.beginPath();ctx.moveTo(cx+s.x*k0,cy+s.y*k0);ctx.lineTo(sx,sy);ctx.stroke()}
-else{ctx.fillStyle='rgba(235,240,255,'+al.toFixed(2)+')';ctx.beginPath();ctx.arc(sx,sy,r,0,7);ctx.fill()}
+const tw=klid.matches?1:.82+.18*Math.sin(tt*s.tf+s.ph);
+const al=s.b*(1-s.z*.55)*tw,r=s.r*(1.15-s.z*.5);
+if(al<.02)continue;
+ctx.fillStyle=ctx.strokeStyle='rgba('+s.c+','+al.toFixed(3)+')';
+if(rych){const k0=f/(pz*2);let px=cx+s.x*k0,py=cy+s.y*k0,dx=sx-px,dy=sy-py,d=Math.hypot(dx,dy);if(d>9){px=sx-dx/d*9;py=sy-dy/d*9}ctx.globalAlpha=.7;ctx.lineWidth=r*1.4;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(sx,sy);ctx.stroke();ctx.globalAlpha=1}
+else{ctx.beginPath();ctx.arc(sx,sy,r,0,7);ctx.fill()}
 }
 ctx.fillStyle='#000';ctx.beginPath();ctx.arc(cx,cy,r0,0,7);ctx.fill();
 };
@@ -538,7 +540,7 @@ const dt=Math.min(.05,(t-(last||t))/1000);last=t;
 const S0=S,cil=T+(drag?drag.o:0);
 S+=(cil-S)*(1-Math.exp(-dt*(klid.matches?9:2.3)));
 const dS=dt?(S-S0)/dt:0;
-kresliNebe(dt,(klid.matches?0:.035)+dS*.5);
+kresliNebe(dt,(klid.matches?0:.025)+dS*.32);
 smX+=(mysX-smX)*(1-Math.exp(-dt*3));smY+=(mysY-smY)*(1-Math.exp(-dt*3));
 if(!klid.matches)ga+=dt*6;
 const lo=Math.floor(S)-1,hi=Math.floor(S)+2,W=innerWidth,H=innerHeight;
@@ -593,7 +595,7 @@ if(on===gOn)return;
 gOn=on;
 document.documentElement.classList.toggle('gal',on);document.body.classList.toggle('gal',on);
 if(on){
-if(!hvezdy.length)hvezdy=Array.from({length:460},()=>({x:Math.random()*2-1,y:Math.random()*2-1,z:Math.random()}));
+if(!hvezdy.length){const barvy=['255,255,255','214,226,255','255,238,214','232,236,255','255,248,240'];hvezdy=Array.from({length:650},()=>{const b=.06+Math.pow(Math.random(),2.8)*.8,h={x:0,y:0,z:.05+Math.random()*.95,b,r:.3+b*1.0,c:barvy[Math.random()*barvy.length|0],tf:.6+Math.random()*2.2,ph:Math.random()*7};nova(h);return h})}
 velikost();T=Math.round(T);S=T-.9;last=0;tip.classList.remove('pryc');
 raf=requestAnimationFrame(krok);
 }else cancelAnimationFrame(raf);
