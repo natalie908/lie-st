@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lie St</title>
-<meta name="claude:search" content="Osobní portfolio studentky informačních studií a knihovnictví na KISK FF MU. Úvodní stránka s fotkami, stránka o mně, reflexe jednotlivých předmětů rozdělené podle semestrů a kontakt. Bílý minimalistický web s velkým písmem Syne, černými kartami příspěvků a barevnými přechody, jako blog nebo studijní portfolio.">
+<meta name="claude:search" content="Osobní portfolio studentky informačních studií a knihovnictví na KISK FF MU. Úvodní stránka s fotkami, stránka o mně, reflexe jednotlivých předmětů rozdělené podle semestrů, kontakt a galerie, ve které se plyne černým vesmírem k otáčejícím se skleněným panelům s artefakty. Bílý minimalistický web s velkým písmem Syne, černými kartami příspěvků a barevnými přechody, jako blog nebo studijní portfolio.">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -33,12 +33,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .top nav{display:flex;gap:30px;flex-wrap:wrap}
 .top nav a{text-decoration:none;font-size:16px;line-height:30px}
 .top nav a:hover,.top nav a.on{color:var(--act)}
+@media(max-width:480px){.top nav{gap:8px 20px}}
 </style>
 <header class="top">
 <a href="#domu" aria-label="Domů"><img src="img/logo.png" alt="Logo, kreslené oko"></a>
 <nav aria-label="Hlavní menu">
 <a href="#o-mne" data-nav="o-mne">O mně</a>
 <a href="#reflexe" data-nav="reflexe">Reflexe předmětů</a>
+<a href="#galery" data-nav="galery">Galery</a>
 <a href="#kontakt" data-nav="kontakt">Kontakt</a>
 </nav>
 </header>
@@ -224,6 +226,44 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </div>
 </section>
 
+<!-- GALERY -->
+<style>
+html.gal,body.gal{background:#000;overflow:hidden}
+.gal .foot{display:none}
+.gal .top{position:fixed;top:0;left:0;right:0;z-index:20;color:#ececec}
+.gal .top img{filter:invert(1)}
+.gal .top nav a:hover,.gal .top nav a.on{color:#a9cdf2}
+.gal :focus-visible{outline-color:#a9cdf2}
+.gx{--pw:min(50vh,62vw,500px);position:fixed;inset:0;z-index:10;background:#000;overflow:hidden;perspective:1000px;color:#ececec;touch-action:none;user-select:none;-webkit-user-select:none}
+.gx canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gx-svet{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.gx-st{position:absolute;left:0;top:0;transform-style:preserve-3d;will-change:transform}
+.gx-titul{width:min(14em,84vw);font-family:Syne,Arial,sans-serif;font-size:clamp(28px,4.2vw,66px);line-height:1.08;text-align:center;opacity:var(--op);background:linear-gradient(100deg,#f2f2f2 0%,#f2f2f2 30%,#ffd3ef 42%,#c6efff 52%,#fff2c0 60%,#f2f2f2 72%);background-size:300% 100%;background-position:var(--hx,50%) 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+.gx-panel{position:relative;width:var(--pw);aspect-ratio:var(--ar,1);transform-style:preserve-3d;cursor:pointer;outline-offset:12px}
+.gx-rot{position:absolute;inset:0;transform-style:preserve-3d}
+.gx-face{position:absolute;inset:0;border-radius:16px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;opacity:var(--op);background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 45%,rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.24);box-shadow:0 0 0 1px rgba(169,205,242,.08),0 30px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.28)}
+.gx-face::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(115deg,rgba(0,0,0,0) 22%,rgba(255,110,200,.2) 36%,rgba(110,220,255,.2) 46%,rgba(255,240,140,.16) 55%,rgba(170,120,255,.14) 63%,rgba(0,0,0,0) 76%);background-size:260% 260%;background-position:var(--hx,50%) 50%}
+.gx-face img{position:absolute;left:7%;top:7%;width:86%;height:86%;object-fit:contain;filter:blur(7px) grayscale(.7) brightness(.5);opacity:.75;transition:filter .7s,opacity .7s}
+.gx-panel.open .gx-face img{filter:none;opacity:1}
+.gx-zad{transform:rotateY(180deg)}
+.gx-zad img,.gx-panel.open .gx-zad img{left:33%;top:42%;width:34%;height:16%;filter:invert(1);opacity:.3}
+.gx-popis{position:absolute;left:50%;top:calc(100% + 22px);width:max-content;max-width:min(92vw,34em);transform:translateX(-50%);text-align:center;font-size:15px;line-height:1.45;opacity:0;transition:opacity .6s;pointer-events:none}
+.gx-panel.open .gx-popis{opacity:var(--op);pointer-events:auto}
+.gx-popis b{display:block;font-family:Syne,Arial,sans-serif;font-weight:400;font-size:clamp(16px,1.3vw,20px);margin-bottom:4px}
+.gx-popis a{color:#a9cdf2}
+.gx-sklo{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(118deg,rgba(255,255,255,.06),rgba(255,255,255,0) 26%,rgba(255,255,255,0) 70%,rgba(255,255,255,.03)),conic-gradient(from var(--ga,0deg) at var(--mx,50%) var(--my,50%),rgba(255,60,170,.05),rgba(60,200,255,.05),rgba(255,230,90,.04),rgba(150,80,255,.05),rgba(255,60,170,.05));box-shadow:inset 0 0 140px rgba(169,205,242,.06)}
+.gx-tip{position:absolute;left:50%;bottom:clamp(18px,4vh,36px);transform:translateX(-50%);font-size:13px;letter-spacing:.04em;color:rgba(236,236,236,.55);transition:opacity 1.2s;pointer-events:none}
+.gx-tip.pryc{opacity:0}
+</style>
+<section data-view="galery" aria-label="Galery" hidden>
+<div class="gx" id="gx">
+<canvas aria-hidden="true"></canvas>
+<div class="gx-svet" id="gxSvet"></div>
+<div class="gx-sklo" aria-hidden="true"></div>
+<p class="gx-tip">scrolluj a plyň</p>
+</div>
+</section>
+
 </main>
 
 <!-- PATIČKA -->
@@ -235,7 +275,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .foot .c{border-top:1px solid #8c8c8c;margin-top:24px;padding:16px 0 28px;text-align:center;font-size:14px}
 </style>
 <footer class="foot">
-<div class="l"><a href="#o-mne">O mně</a><a href="#reflexe">Reflexe předmětů</a><a href="#kontakt">Kontakt</a></div>
+<div class="l"><a href="#o-mne">O mně</a><a href="#reflexe">Reflexe předmětů</a><a href="#galery">Galery</a><a href="#kontakt">Kontakt</a></div>
 <div class="u"><button type="button" id="up" aria-label="Nahoru"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#000" stroke-width="1.6" aria-hidden="true"><path d="M3 12 L9 6 L15 12"/></svg></button></div>
 <p class="c">© 2035 by DOLD.</p>
 </footer>
@@ -322,7 +362,7 @@ const C={
 'semestr-1':{n:'semestr č. o co tady jde?',c:1,x:'Aneb první semestr. Název ale vystihuje mé pocity od začátku do konce.'},
 'semestr-2':{n:'semestr č. iluzorní orientace',c:2,x:'Možná, že by druhý semestr mohl napovědět víc, co to teda studujeme. Jo, přišlo mi to tak. A naprosto nenaivně předpokládám, že tahle iluze ve druháku uvadne.'}
 };
-const TITLES={domu:'Lie St','o-mne':'O mně | Lie St',kontakt:'Kontakt | Lie St'};
+const TITLES={domu:'Lie St','o-mne':'O mně | Lie St',galery:'Galery | Lie St',kontakt:'Kontakt | Lie St'};
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const first=p=>p.b.find(x=>typeof x==='string')||'';
 const out=document.getElementById('blogout');
@@ -440,14 +480,135 @@ addEventListener('keydown',ev=>{if(vSklepe&&ev.key==='Escape')zpet()});
 let rt=0;
 addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(vSklepe)rozmisti();else zrusDvere()},200)});
 
+/* galery: nekonečný prostor, kterým se plyne od artefaktu k artefaktu */
+const G=[
+{src:'img/galery/trolley-eternity.png',ar:1,t:'Absurd Trolley Problems, Level 24: Eternity',z:'neal.fun',h:'https://neal.fun/absurd-trolley-problems/'}
+];
+const NAZEV="the cosmis galery of unnesecery humurous and ridiculours curiosities of one's mind";
+const gx=document.getElementById('gx'),svet=document.getElementById('gxSvet'),nebe=gx.querySelector('canvas'),ctx=nebe.getContext('2d'),sklo=gx.querySelector('.gx-sklo'),tip=gx.querySelector('.gx-tip');
+const klid=matchMedia('(prefers-reduced-motion: reduce)'),dotyk=matchMedia('(hover: none)');
+const GAP=1800,uhly=new Map(),stanice=new Map();
+let gOn=false,raf=0,S=-.9,T=0,last=0,hvezdy=[],mysX=.5,mysY=.5,smX=.5,smY=.5,ga=0,drag=null,gest=0,gestKrok=false,gestAcc=0,ptyp='mouse';
+if(dotyk.matches)tip.textContent='táhni a plyň';
+const delka=()=>G.length+1;
+const polozka=k=>{const i=((k%delka())+delka())%delka();return i===0?null:G[i-1]};
+const postav=k=>{
+const p=polozka(k),el=document.createElement('div');
+el.className='gx-st';
+if(!p){el.innerHTML='<p class="gx-titul">'+e(NAZEV)+'</p>'}
+else{
+el.innerHTML='<div class="gx-panel" tabindex="0" role="button" aria-label="'+e(p.t)+'" style="--ar:'+(+p.ar||1)+'"><div class="gx-rot"><div class="gx-face"><img src="'+e(p.src)+'" alt="'+e(p.t)+'" draggable="false"></div><div class="gx-face gx-zad"><img src="img/logo.png" alt="" draggable="false"></div></div><p class="gx-popis"><b>'+e(p.t)+'</b>'+(p.h?'<a href="'+e(p.h)+'">'+e(p.z||p.h)+'</a>':'')+'</p></div>';
+const pan=el.firstChild;
+pan.addEventListener('pointerdown',ev=>{ptyp=ev.pointerType});
+pan.addEventListener('pointerenter',ev=>{if(ev.pointerType!=='touch')pan.classList.add('open')});
+pan.addEventListener('pointerleave',ev=>{if(ev.pointerType!=='touch')pan.classList.remove('open')});
+pan.addEventListener('focus',()=>{if(ptyp!=='touch')pan.classList.add('open')});
+pan.addEventListener('blur',()=>pan.classList.remove('open'));
+pan.addEventListener('click',ev=>{if(!ev.target.closest('a')&&ptyp==='touch')pan.classList.toggle('open')});
+}
+svet.appendChild(el);
+return el;
+};
+const velikost=()=>{const d=Math.min(2,devicePixelRatio||1);nebe.width=Math.round(nebe.clientWidth*d);nebe.height=Math.round(nebe.clientHeight*d);ctx.setTransform(d,0,0,d,0,0)};
+const nova=s=>{s.x=Math.random()*2-1;s.y=Math.random()*2-1};
+const kresliNebe=(dt,v)=>{
+const W=nebe.clientWidth,H=nebe.clientHeight,cx=W/2,cy=H/2,f=Math.min(W,H)*.5,r0=Math.min(W,H)*.055;
+ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+const g=ctx.createRadialGradient(cx,cy,r0*.8,cx,cy,r0*3.4);
+g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.2,'rgba(150,130,255,.12)');g.addColorStop(.32,'rgba(120,210,255,.07)');g.addColorStop(1,'rgba(0,0,0,0)');
+ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,r0*3.4,0,7);ctx.fill();
+const sw=klid.matches?0:.05*dt,rych=Math.abs(v)>.2;
+for(const s of hvezdy){
+const pz=s.z;
+s.z-=v*dt;
+if(sw){const a=sw*(1.3-s.z),c=Math.cos(a),si=Math.sin(a),x=s.x*c-s.y*si;s.y=s.x*si+s.y*c;s.x=x}
+if(s.z<=.03){s.z=1;nova(s);continue}
+if(s.z>1){s.z=.05;nova(s);continue}
+const k=f/(s.z*2),sx=cx+s.x*k,sy=cy+s.y*k;
+if(sx<-20||sx>W+20||sy<-20||sy>H+20){if(v>=0){s.z=1;nova(s)}continue}
+const al=.15+(1-s.z)*.85,r=.3+(1-s.z)*1.6;
+if(rych){const k0=f/(pz*2);ctx.strokeStyle='rgba(235,240,255,'+al.toFixed(2)+')';ctx.lineWidth=r;ctx.beginPath();ctx.moveTo(cx+s.x*k0,cy+s.y*k0);ctx.lineTo(sx,sy);ctx.stroke()}
+else{ctx.fillStyle='rgba(235,240,255,'+al.toFixed(2)+')';ctx.beginPath();ctx.arc(sx,sy,r,0,7);ctx.fill()}
+}
+ctx.fillStyle='#000';ctx.beginPath();ctx.arc(cx,cy,r0,0,7);ctx.fill();
+};
+const krok=t=>{
+if(!gOn)return;
+const dt=Math.min(.05,(t-(last||t))/1000);last=t;
+const S0=S,cil=T+(drag?drag.o:0);
+S+=(cil-S)*(1-Math.exp(-dt*(klid.matches?9:2.3)));
+const dS=dt?(S-S0)/dt:0;
+kresliNebe(dt,(klid.matches?0:.035)+dS*.5);
+smX+=(mysX-smX)*(1-Math.exp(-dt*3));smY+=(mysY-smY)*(1-Math.exp(-dt*3));
+if(!klid.matches)ga+=dt*6;
+const lo=Math.floor(S)-1,hi=Math.floor(S)+2,W=innerWidth,H=innerHeight;
+for(const [k,el] of stanice)if(k<lo||k>hi){el.remove();stanice.delete(k);uhly.delete(k)}
+for(let k=lo;k<=hi;k++){
+let el=stanice.get(k);
+if(!el){el=postav(k);stanice.set(k,el)}
+const rel=k-S;
+const op=rel<0?Math.max(0,1+rel/.38):rel<=.5?1:rel<.95?(.95-rel)/.45:0;
+const x=(k%2?1:-1)*rel*W*.34,y=((((k%3)+3)%3)-1)*rel*H*.12,z=-rel*GAP;
+el.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,'+z.toFixed(1)+'px) translate(-50%,-50%)';
+el.style.setProperty('--op',op.toFixed(3));
+el.style.visibility=op<.01?'hidden':'visible';
+el.style.pointerEvents=op<.4?'none':'';
+const pan=el.firstChild;
+if(pan.classList.contains('gx-panel')){
+const ot=pan.classList.contains('open');
+let a=uhly.get(k)||0;
+if(klid.matches||ot){const c=Math.round(a/360)*360;a+=(c-a)*(1-Math.exp(-dt*6))}else a+=dt*24;
+uhly.set(k,a);
+const tl=ot&&!klid.matches?' rotateX('+((smY-.5)*-8).toFixed(2)+'deg) rotateY('+((smX-.5)*10).toFixed(2)+'deg) scale(1.05)':'';
+pan.firstChild.style.transform='rotateY('+a.toFixed(2)+'deg)'+tl;
+pan.style.setProperty('--hx',(20+(((a%360)+360)%360)/6+(smX-.5)*30).toFixed(1)+'%');
+}else pan.style.setProperty('--hx',(50+Math.sin(ga/20)*40).toFixed(1)+'%');
+}
+sklo.style.setProperty('--mx',(smX*100).toFixed(1)+'%');
+sklo.style.setProperty('--my',(smY*100).toFixed(1)+'%');
+sklo.style.setProperty('--ga',ga.toFixed(1)+'deg');
+raf=requestAnimationFrame(krok);
+};
+const posun=d=>{if(Math.abs(T-S)>.3)return;T=Math.round(T)+d;tip.classList.add('pryc')};
+addEventListener('wheel',ev=>{
+if(!gOn)return;
+ev.preventDefault();
+const t=performance.now();
+if(t-gest>220){gestKrok=false;gestAcc=0}
+gest=t;gestAcc+=ev.deltaY||ev.deltaX;
+if(!gestKrok&&Math.abs(gestAcc)>30){gestKrok=true;posun(Math.sign(gestAcc))}
+},{passive:false});
+addEventListener('keydown',ev=>{
+if(!gOn)return;
+ptyp='key';
+if(['ArrowDown','ArrowRight','PageDown',' '].includes(ev.key)){ev.preventDefault();posun(1)}
+else if(['ArrowUp','ArrowLeft','PageUp'].includes(ev.key)){ev.preventDefault();posun(-1)}
+});
+gx.addEventListener('touchstart',ev=>{drag={y:ev.touches[0].clientY,o:0}},{passive:true});
+gx.addEventListener('touchmove',ev=>{if(drag)drag.o=Math.max(-.35,Math.min(.35,(drag.y-ev.touches[0].clientY)/700))},{passive:true});
+gx.addEventListener('touchend',()=>{if(!drag)return;const o=drag.o;drag=null;if(Math.abs(o)>.05)posun(Math.sign(o))});
+gx.addEventListener('pointermove',ev=>{mysX=ev.clientX/innerWidth;mysY=ev.clientY/innerHeight});
+const galerie=on=>{
+if(on===gOn)return;
+gOn=on;
+document.documentElement.classList.toggle('gal',on);document.body.classList.toggle('gal',on);
+if(on){
+if(!hvezdy.length)hvezdy=Array.from({length:460},()=>({x:Math.random()*2-1,y:Math.random()*2-1,z:Math.random()}));
+velikost();T=Math.round(T);S=T-.9;last=0;tip.classList.remove('pryc');
+raf=requestAnimationFrame(krok);
+}else cancelAnimationFrame(raf);
+};
+addEventListener('resize',()=>{if(gOn)velikost()});
+
 const show=(ev)=>{
 let h=location.hash.slice(1)||'domu';
-if(h==='cellar-door'){zvenku=!!ev;vstup();return}
+if(h==='cellar-door'){galerie(false);zvenku=!!ev;vstup();return}
 odejdi();zrusDvere();
 const p=P.find(x=>x.s===h);
 let v=p||C[h]?'blog':(TITLES[h]?h:'domu');
 if(!p&&!C[h]&&!TITLES[h])h='domu';
 views.forEach(s=>s.hidden=s.dataset.view!==v);
+galerie(v==='galery');
 const navKey=v==='blog'?'reflexe':h;
 document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===navKey));
 if(v==='blog'){
