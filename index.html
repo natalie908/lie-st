@@ -234,12 +234,13 @@ html.gal,body.gal{background:#000;overflow:hidden}
 .gal .top img{filter:invert(1)}
 .gal .top nav a:hover,.gal .top nav a.on{color:#a9cdf2}
 .gal :focus-visible{outline-color:#a9cdf2}
-.gx{--pw:min(50vh,62vw,500px);position:fixed;inset:0;z-index:10;background:#000;overflow:hidden;perspective:1000px;color:#ececec;touch-action:none;user-select:none;-webkit-user-select:none}
+.gx{--mw:min(62vw,560px);--mh:min(56vh,560px);position:fixed;inset:0;z-index:10;background:#000;overflow:hidden;perspective:1000px;color:#ececec;touch-action:none;user-select:none;-webkit-user-select:none}
+@media(max-width:640px){.gx{--mw:84vw;--mh:60vh}}
 .gx canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .gx-svet{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
 .gx-st{position:absolute;left:0;top:0;transform-style:preserve-3d;will-change:transform}
 .gx-titul{width:min(14em,84vw);font-family:Syne,Arial,sans-serif;font-size:clamp(28px,4.2vw,66px);line-height:1.08;text-align:center;opacity:var(--op);background:linear-gradient(100deg,#f2f2f2 0%,#f2f2f2 30%,#ffd3ef 42%,#c6efff 52%,#fff2c0 60%,#f2f2f2 72%);background-size:300% 100%;background-position:var(--hx,50%) 0;-webkit-background-clip:text;background-clip:text;color:transparent}
-.gx-panel{position:relative;width:var(--pw);aspect-ratio:var(--ar,1);transform-style:preserve-3d;cursor:pointer;outline-offset:12px}
+.gx-panel{--w:min(var(--mw),calc(var(--mh) * var(--ar,1)));position:relative;width:var(--w);aspect-ratio:var(--ar,1);transform-style:preserve-3d;cursor:pointer;outline-offset:12px}
 .gx-rot{position:absolute;inset:0;transform-style:preserve-3d;--t:clamp(7px,1.1vw,12px)}
 .gx-f{position:absolute;inset:0;overflow:hidden;border-radius:2px;backface-visibility:hidden;-webkit-backface-visibility:hidden;opacity:var(--op);background:rgba(200,220,255,.05)}
 .gx-pred{transform:translateZ(calc(var(--t) / 2))}
@@ -254,11 +255,11 @@ html.gal,body.gal{background:#000;overflow:hidden}
 .gx-f::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(115deg,rgba(0,0,0,0) 24%,rgba(255,110,200,.14) 37%,rgba(110,220,255,.15) 46%,rgba(255,240,140,.12) 55%,rgba(170,120,255,.1) 63%,rgba(0,0,0,0) 75%);background-size:260% 260%;background-position:var(--hx,50%) 50%}
 .gx-h{position:absolute;opacity:var(--op);background:linear-gradient(180deg,rgba(170,255,235,.55),rgba(190,170,255,.5) 35%,rgba(255,190,220,.5) 65%,rgba(255,240,180,.5))}
 .gx-hl,.gx-hp{top:0;width:var(--t);height:100%;left:calc(50% - var(--t) / 2)}
-.gx-hl{transform:rotateY(-90deg) translateZ(calc(var(--pw) / 2))}
-.gx-hp{transform:rotateY(90deg) translateZ(calc(var(--pw) / 2))}
+.gx-hl{transform:rotateY(-90deg) translateZ(calc(var(--w) / 2))}
+.gx-hp{transform:rotateY(90deg) translateZ(calc(var(--w) / 2))}
 .gx-hh,.gx-hd{left:0;width:100%;height:var(--t);top:calc(50% - var(--t) / 2);background:linear-gradient(90deg,rgba(170,255,235,.5),rgba(190,170,255,.45) 35%,rgba(255,190,220,.45) 65%,rgba(255,240,180,.45))}
-.gx-hh{transform:rotateX(90deg) translateZ(calc(var(--pw) / var(--ar) / 2))}
-.gx-hd{transform:rotateX(-90deg) translateZ(calc(var(--pw) / var(--ar) / 2))}
+.gx-hh{transform:rotateX(90deg) translateZ(calc(var(--w) / var(--ar) / 2))}
+.gx-hd{transform:rotateX(-90deg) translateZ(calc(var(--w) / var(--ar) / 2))}
 .gx-popis{position:absolute;left:50%;top:calc(100% + 22px);width:max-content;max-width:min(92vw,34em);transform:translateX(-50%);text-align:center;font-size:15px;line-height:1.45;opacity:0;transition:opacity .6s;pointer-events:none}
 .gx-panel.open .gx-popis{opacity:var(--op);pointer-events:auto}
 .gx-popis b{display:block;font-family:Syne,Arial,sans-serif;font-weight:400;font-size:clamp(16px,1.3vw,20px);margin-bottom:4px}
@@ -494,7 +495,13 @@ addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(vSklepe)ro
 
 /* galery: nekonečný prostor, kterým se plyne od artefaktu k artefaktu */
 const G=[
-{src:'img/galery/trolley-eternity.png',ar:1,t:'Absurd Trolley Problems, Level 24: Eternity',z:'neal.fun',h:'https://neal.fun/absurd-trolley-problems/'}
+{src:'img/galery/trolley-eternity.jpg',ar:1,t:'Absurd Trolley Problems, Level 24: Eternity',z:'neal.fun',h:'https://neal.fun/absurd-trolley-problems/'},
+{src:'img/galery/dinosauri-prani.jpg',ar:874/1310,alt:'Komiks: dva dinosauři pod padající hvězdou. Karlíku, přej si něco. Přeju si 1000 dalších přání. Pak padá spousta meteoritů.'},
+{src:'img/galery/ctyrka.jpg',ar:600/800,alt:'Svíčka ve tvaru čtyřky zapíchnutá do krajíců chleba na talířku, který stojí na hromádce dřevěných podložek'},
+{src:'img/galery/unstable-cliffs.jpg',ar:776/1034,alt:'Cedule Arribas instáveis, Unstable cliffs a pod ní samolepka Have a great day'},
+{src:'img/galery/kdo-jste.jpg',ar:775/1034,alt:'Zrcadlo ve výloze s nápisy Who are you, really? a Víte, kdo jste?, ve kterém se odráží fotící postava'},
+{src:'img/galery/ryba.jpg',ar:686/914,alt:'Ryba v plastové krabičce vedle houbiček na nádobí'},
+{src:'img/galery/motyl.jpg',ar:1300/975,alt:'Rozmazaná modrofialová abstrakce připomínající motýla'}
 ];
 const NAZEV="The Cosmis Galery of Trivial Fascinations";
 const gx=document.getElementById('gx'),svet=document.getElementById('gxSvet'),nebe=gx.querySelector('canvas'),ctx=nebe.getContext('2d'),sklo=gx.querySelector('.gx-sklo'),tip=gx.querySelector('.gx-tip');
@@ -508,7 +515,7 @@ const p=polozka(k),el=document.createElement('div');
 el.className='gx-st';
 if(!p){el.innerHTML='<p class="gx-titul">'+e(NAZEV)+'</p>'}
 else{
-el.innerHTML='<div class="gx-panel" tabindex="0" role="button" aria-label="'+e(p.t)+'" style="--ar:'+(+p.ar||1)+'"><div class="gx-rot"><div class="gx-f gx-pred"><img src="'+e(p.src)+'" alt="'+e(p.t)+'" draggable="false"></div><div class="gx-f gx-zad"><img src="'+e(p.src)+'" alt="" draggable="false"></div><i class="gx-h gx-hl"></i><i class="gx-h gx-hp"></i><i class="gx-h gx-hh"></i><i class="gx-h gx-hd"></i></div><p class="gx-popis"><b>'+e(p.t)+'</b>'+(p.h?'<a href="'+e(p.h)+'">'+e(p.z||p.h)+'</a>':'')+'</p></div>';
+el.innerHTML='<div class="gx-panel" tabindex="0" role="button" aria-label="'+e(p.t||p.alt)+'" style="--ar:'+(+p.ar||1).toFixed(4)+'"><div class="gx-rot"><div class="gx-f gx-pred"><img src="'+e(p.src)+'" alt="'+e(p.alt||p.t)+'" draggable="false"></div><div class="gx-f gx-zad"><img src="'+e(p.src)+'" alt="" draggable="false"></div><i class="gx-h gx-hl"></i><i class="gx-h gx-hp"></i><i class="gx-h gx-hh"></i><i class="gx-h gx-hd"></i></div>'+(p.t?'<p class="gx-popis"><b>'+e(p.t)+'</b>'+(p.h?'<a href="'+e(p.h)+'">'+e(p.z||p.h)+'</a>':'')+'</p>':'')+'</div>';
 const pan=el.firstChild;
 pan.addEventListener('pointerdown',ev=>{ptyp=ev.pointerType});
 pan.addEventListener('pointerenter',ev=>{if(ev.pointerType!=='touch')pan.classList.add('open')});
@@ -608,7 +615,7 @@ gOn=on;
 document.documentElement.classList.toggle('gal',on);document.body.classList.toggle('gal',on);
 if(on){
 if(!hvezdy.length){const barvy=['255,255,255','214,226,255','255,238,214','232,236,255','255,248,240'];hvezdy=Array.from({length:650},()=>{const b=.06+Math.pow(Math.random(),2.8)*.8,h={x:0,y:0,z:.05+Math.random()*.95,b,r:.3+b*1.0,c:barvy[Math.random()*barvy.length|0],tf:.6+Math.random()*2.2,ph:Math.random()*7};nova(h);return h})}
-velikost();T=Math.round(T);S=T-.9;last=0;tip.classList.remove('pryc');
+G.forEach(p=>{const i=new Image();i.src=p.src});velikost();T=Math.round(T);S=T-.9;last=0;tip.classList.remove('pryc');
 raf=requestAnimationFrame(krok);
 }else cancelAnimationFrame(raf);
 };
